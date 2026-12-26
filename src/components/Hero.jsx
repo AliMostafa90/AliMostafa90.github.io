@@ -82,7 +82,7 @@ export default function Hero() {
             <h1 className="mt-8 font-display text-[44px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[56px] lg:text-[68px]">
               <RiseText text={`Hi, I'm ${profile.name}.`} play={mounted} delay={100} step={70} className="block" />
               <RiseText text="I build" play={mounted} delay={420} step={70} />
-              <RiseText text="agents that do real work." play={mounted} delay={560} step={70} className="text-accent-ink" />
+              <RiseText text="AI that actually works." play={mounted} delay={560} step={70} className="text-accent-ink" />
             </h1>
 
             <Reveal delay={700}>
