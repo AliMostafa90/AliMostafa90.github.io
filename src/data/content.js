@@ -6,13 +6,15 @@
 export const profile = {
   name: 'Ali Mostafa',
   roles: ['AI Engineer', 'AI Automation Engineer'],
+  // Rotates in the hero: "AI engineer building …"
+  builds: ['multi-agent systems', 'RAG pipelines', 'n8n automations', 'fine-tuned LLMs'],
   tagline:
-    'I design and ship production AI systems — multi-agent platforms, LLM applications, RAG pipelines, and automation that replaces manual operations end to end.',
+    'I design and ship production AI systems: multi-agent platforms, LLM applications, RAG pipelines and automation that replaces manual operations end to end.',
   location: 'Cairo, Egypt',
   email: 'alimu7420@gmail.com',
   phone: '+20 1016182803',
   phoneHref: 'tel:+201016182803',
-  photo: '/ali.jpeg',
+  photo: '/ali-portrait.jpg',
   cv: '/Ali_Mostafa_CV.pdf',
   github: 'https://github.com',        // TODO: replace with your real GitHub profile URL
   linkedin: 'https://www.linkedin.com/in/ali-mostafa-4023bb252/?locale=en',
@@ -31,17 +33,7 @@ export const stats = [
   { value: '10+', label: 'Systems shipped' },
   { value: '2', label: 'Engineering internships' },
   { value: '6', label: 'Featured projects' },
-  { value: '2027', label: 'B.Sc. Computer Eng.' },
-];
-
-// Nodes rendered in the animated hero diagram.
-export const heroNodes = [
-  { id: 'llm', label: 'LLM', x: 50, y: 14, tone: 'primary' },
-  { id: 'agt', label: 'Agents', x: 81.2, y: 32, tone: 'secondary' },
-  { id: 'mcp', label: 'MCP', x: 81.2, y: 68, tone: 'accent' },
-  { id: 'api', label: 'APIs', x: 50, y: 86, tone: 'primary' },
-  { id: 'cld', label: 'Cloud', x: 18.8, y: 68, tone: 'secondary' },
-  { id: 'auto', label: 'Automation', x: 18.8, y: 32, tone: 'accent' },
+  { value: '2027', label: 'B.Sc. Computer Engineering' },
 ];
 
 export const about = {
@@ -94,7 +86,7 @@ export const projects = [
     tech: ['Python', 'LLMs', 'LangChain', 'RAG', 'React'],
     github: '#',
     demo: '#',
-    image: '/ai-resume-cover.png',
+    image: '/covers/resume.svg',
     bullets: [
       'Developed a full-stack AI-powered recruitment platform to enhance resumes and career preparation.',
       'Built ATS Resume Analyzer, Smart Resume Builder, Cover Letter Generator, Interview Preparation, and Career Advice Assistant.',
@@ -109,7 +101,7 @@ export const projects = [
     tech: ['RAG', 'LangChain', 'Vector DB', 'LLMs'],
     github: '#',
     demo: '#',
-    image: '/ragph.png',
+    image: '/covers/rag.svg',
     bullets: [
       'Built a Retrieval-Augmented Generation system using vector databases for fast semantic search.',
       'Combined custom context retrieval with state-of-the-art LLMs to produce accurate, context-aware responses.',
@@ -119,12 +111,13 @@ export const projects = [
   },
   {
     title: 'Research Agents',
+    featured: true,
     category: 'Multi-Agent System',
     desc: 'Multi-agent research platform that plans queries, searches across sources, adversarially verifies claims, and synthesizes cited reports.',
     tech: ['LangGraph', 'Multi-Agent', 'LLMs', 'Web Search', 'Python'],
     github: '#',
     demo: '#',
-    image: '/research-agents.svg',
+    image: '/covers/research.svg',
     bullets: [
       'Designed a multi-agent pipeline where planner, searcher, and synthesizer agents collaborate on open-ended research questions.',
       'Implemented parallel source retrieval and deduplication to broaden coverage while cutting redundant lookups.',
@@ -134,12 +127,13 @@ export const projects = [
   },
   {
     title: 'AI Automation Workflows',
+    featured: true,
     category: 'Automation',
     desc: 'Intelligent automation workflows integrating APIs, AI agents, and RAG systems to remove manual steps from business processes.',
     tech: ['n8n', 'OpenAI APIs', 'Automation', 'AI Agents'],
     github: '#',
     demo: '#',
-    image: '/automation.png',
+    image: '/covers/automation.svg',
     bullets: [
       'Built intelligent automation workflows integrating APIs, AI agents, and RAG systems using n8n.',
       'Automated complex business workflows, reducing manual operations by over 80%.',
@@ -154,7 +148,7 @@ export const projects = [
     tech: ['Fine-tuning', 'Egyptian Arabic', 'LLMs', 'Conversational AI'],
     github: '#',
     demo: '#',
-    image: '/egpine.png',
+    image: '/covers/arabic.svg',
     bullets: [
       'Fine-tuned a language model on Egyptian Arabic dialogue and colloquial expressions.',
       'Built a conversational assistant that understands local dialect, slang, and cultural context.',
@@ -169,7 +163,7 @@ export const projects = [
     tech: ['Python', 'Streamlit', 'Scikit-learn', 'Plotly'],
     github: '#',
     demo: '#',
-    image: '/wethphoto.png',
+    image: '/covers/weather.svg',
     bullets: [
       'Developed a web app predicting next-day rain and temperature from historical weather data.',
       'Integrated the OpenWeatherMap API to fetch real-time weather data for any city.',

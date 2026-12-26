@@ -1,114 +1,137 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { profile, stats } from '../data/content';
-import { Icon, Reveal } from './ui';
-import HeroVisual from './HeroVisual';
+import { Icon, Reveal, RiseText, Socials, prefersReducedMotion } from './ui';
+
+/** Terminal-style line that types a phrase, deletes it, then types the next. */
+function Typewriter({ phrases, typeMs = 70, deleteMs = 35, holdMs = 1600 }) {
+  const [text, setText] = useState(phrases[0]);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let i = 0;
+    let len = 0;
+    let deleting = false;
+    let timer;
+    const tick = () => {
+      const word = phrases[i];
+      if (!deleting) {
+        len += 1;
+        setText(word.slice(0, len));
+        if (len === word.length) {
+          deleting = true;
+          timer = setTimeout(tick, holdMs);
+          return;
+        }
+        timer = setTimeout(tick, typeMs);
+      } else {
+        len -= 1;
+        setText(word.slice(0, len));
+        if (len === 0) {
+          deleting = false;
+          i = (i + 1) % phrases.length;
+          timer = setTimeout(tick, 300);
+          return;
+        }
+        timer = setTimeout(tick, deleteMs);
+      }
+    };
+    setText('');
+    timer = setTimeout(tick, 900);
+    return () => clearTimeout(timer);
+  }, [phrases, typeMs, deleteMs, holdMs]);
+
+  return (
+    <p className="font-mono text-[17px] text-accent-ink md:text-lg" aria-label={phrases.join(', ')}>
+      <span aria-hidden="true">
+        {'> '}
+        {text}
+        <span className="ml-0.5 inline-block h-[1.1em] w-[0.6em] translate-y-[0.2em] animate-blink bg-accent" />
+      </span>
+    </p>
+  );
+}
+
+const BADGES = [`${stats[0].value} ${stats[0].label.toLowerCase()}`, `${stats[1].value} ${stats[1].label.toLowerCase()}`, profile.location];
+
+const TYPED = ['AI Engineer', 'AI Automation Engineer', 'Multi-agent systems', 'RAG pipelines', 'n8n automations', 'Fine-tuned LLMs'];
 
 export default function Hero() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
   return (
-    <section id="home" className="relative scroll-mt-24 overflow-hidden pt-32 lg:pt-40">
-      <div className="shell pb-20 lg:pb-32">
-        <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-8">
-          {/* Left — copy */}
-          <div className="lg:col-span-6 xl:col-span-6">
+    <section id="home" className="scroll-mt-24 pt-32 lg:pt-40">
+      <div className="shell pb-24 lg:pb-32">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
             <Reveal>
-              <span className="eyebrow">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-accent-500 opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-500" />
-                </span>
-                Available for AI engineering roles
-              </span>
-            </Reveal>
-
-            <Reveal delay={80}>
-              <h1 className="mt-7 font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl xl:text-7xl">
-                {profile.name}
-              </h1>
-            </Reveal>
-
-            <Reveal delay={140}>
-              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
-                {profile.roles.map((role, i) => (
-                  <React.Fragment key={role}>
-                    {i > 0 && <span className="h-1 w-1 rounded-full bg-line" aria-hidden="true" />}
-                    <span className="font-display text-base font-medium text-body md:text-lg">
-                      {role}
-                    </span>
-                  </React.Fragment>
+              <ul className="flex flex-wrap gap-2">
+                <li className="pill gap-2 text-ink">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  Open to AI roles
+                </li>
+                {BADGES.map((b) => (
+                  <li key={b} className="pill">{b}</li>
                 ))}
+              </ul>
+            </Reveal>
+
+            <h1 className="mt-8 font-display text-[44px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[56px] lg:text-[68px]">
+              <RiseText text={`Hi, I'm ${profile.name}.`} play={mounted} delay={100} step={70} className="block" />
+              <RiseText text="I build" play={mounted} delay={420} step={70} />
+              <RiseText text="agents that do real work." play={mounted} delay={560} step={70} className="text-accent-ink" />
+            </h1>
+
+            <Reveal delay={700}>
+              <div className="mt-6">
+                <Typewriter phrases={TYPED} />
               </div>
+
+              <p className="mt-6 max-w-[34rem] text-lg leading-[1.6] text-body">{profile.tagline}</p>
             </Reveal>
 
-            <Reveal delay={200}>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-                {profile.tagline}
-              </p>
-            </Reveal>
-
-            <Reveal delay={260}>
+            <Reveal delay={460}>
               <div className="mt-10 flex flex-wrap items-center gap-3">
-                <a href="#projects" className="btn-primary">
-                  View Projects
-                  <Icon.Arrow className="h-4 w-4" />
+                <a href="#projects" className="btn-primary sm:min-w-[200px]">
+                  View work
+                  <Icon.Arrow className="btn-arrow h-4 w-4" />
                 </a>
-                <a href="#contact" className="btn-ghost">
-                  Contact Me
+                <a href={profile.cv} target="_blank" rel="noreferrer" className="btn-ghost">
+                  Résumé
+                  <Icon.External className="h-4 w-4" />
                 </a>
               </div>
-            </Reveal>
 
-            <Reveal delay={320}>
-              <div className="mt-12 flex items-center gap-5 border-t border-white/[0.06] pt-8">
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub profile"
-                  className="text-muted transition duration-200 hover:text-heading">
-                  <Icon.Github className="h-5 w-5" />
-                </a>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn profile"
-                  className="text-muted transition duration-200 hover:text-heading">
-                  <Icon.Linkedin className="h-5 w-5" />
-                </a>
-                <a
-                  href={`mailto:${profile.email}`}
-                  aria-label="Send an email"
-                  className="text-muted transition duration-200 hover:text-heading">
-                  <Icon.Mail className="h-5 w-5" />
-                </a>
-                <span className="ml-auto font-mono text-xs text-muted">{profile.location}</span>
-              </div>
+              <Socials profile={profile} className="mt-12" />
             </Reveal>
           </div>
 
-          {/* Right — animated system diagram */}
-          <div className="lg:col-span-6 xl:col-span-6">
-            <Reveal delay={180}>
-              <HeroVisual />
-            </Reveal>
+          {/* portrait — wipes up from the bottom on load */}
+          <div className="lg:col-span-5">
+            <div
+              className="group mx-auto max-w-[420px] overflow-hidden rounded-[20px] border hairline bg-card transition-[clip-path] duration-[1200ms] ease-out lg:ml-auto lg:mr-0"
+              style={{
+                clipPath: mounted ? 'inset(0 0 0 0 round 20px)' : 'inset(100% 0 0 0 round 20px)',
+                transitionDelay: '250ms',
+              }}>
+              <img
+                src={profile.photo}
+                alt={`Portrait of ${profile.name}`}
+                width="844"
+                height="1056"
+                fetchpriority="high"
+                className="aspect-[4/5] w-full object-cover"
+                style={{
+                  transform: mounted ? 'scale(1)' : 'scale(1.15)',
+                  transition: 'transform 1800ms cubic-bezier(0.22,1,0.36,1) 250ms',
+                }}
+              />
+            </div>
           </div>
         </div>
-
-        {/* Stat strip */}
-        <Reveal delay={120}>
-          <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-white/[0.08] bg-white/[0.06] lg:mt-24 lg:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="bg-base px-6 py-7">
-                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
-                  {s.label}
-                </dt>
-                <dd className="mt-2 font-display text-3xl font-semibold text-heading">
-                  {s.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
       </div>
     </section>
   );

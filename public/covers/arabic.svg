@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+<defs>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="1.5" cy="1.5" r="1" fill="#fafafa" opacity="0.07"/>
+  </pattern>
+</defs>
+<style>
+  .ln { fill: none; stroke: #fafafa; stroke-opacity: .22; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .lns { fill: none; stroke: #fafafa; stroke-opacity: .55; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .acc { fill: none; stroke: #9db4d0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bar { fill: #fafafa; fill-opacity: .16; }
+  .barS { fill: #fafafa; fill-opacity: .6; }
+  .node { fill: #18181a; stroke: #fafafa; stroke-opacity: .16; stroke-width: 1; }
+  .mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  .wv { transform-box: fill-box; transform-origin: center; animation: wv 1.4s ease-in-out infinite alternate; } @keyframes wv { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+</style>
+<rect width="800" height="500" fill="#0e0e0f"/>
+<rect width="800" height="500" fill="url(#dots)"/>
+<rect x="430" y="90" width="290" height="70" rx="16" fill="#18181a" stroke="#fafafa" stroke-opacity=".16"/>
+<rect x="480" y="110" width="220" height="6" rx="3" class="barS" fill-opacity=".45"/>
+<rect x="550" y="126" width="150" height="6" rx="3" class="barS" fill-opacity=".45"/>
+<rect x="80" y="190" width="380" height="110" rx="16" fill="#18181a" stroke="#9db4d0" stroke-opacity=".6"/>
+<rect x="120" y="212" width="320" height="6" rx="3" class="bar"/>
+<rect x="160" y="230" width="280" height="6" rx="3" class="bar"/>
+<rect x="140" y="248" width="300" height="6" rx="3" class="bar"/>
+<rect x="260" y="266" width="180" height="6" rx="3" class="bar"/>
+<rect x="202" y="263" width="50" height="12" rx="3" fill="#9db4d0" opacity=".85"/>
+<circle cx="104" cy="318" r="9" fill="#9db4d0" opacity=".18"/><circle cx="104" cy="318" r="4" fill="#9db4d0"/>
+<rect x="122" y="315" width="64" height="6" rx="3" fill="#76767c" opacity=".6"/>
+<rect class="wv" style="animation-delay:0.00s" x="300" y="406.0" width="5" height="8.0" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.08s" x="310" y="398.2" width="5" height="23.6" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.16s" x="320" y="393.2" width="5" height="33.6" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.24s" x="330" y="387.2" width="5" height="45.6" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.32s" x="340" y="386.2" width="5" height="47.7" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.40s" x="350" y="394.0" width="5" height="32.0" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.48s" x="360" y="398.2" width="5" height="23.5" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.56s" x="370" y="401.5" width="5" height="16.9" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.64s" x="380" y="402.5" width="5" height="14.9" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.72s" x="390" y="396.6" width="5" height="26.7" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.80s" x="400" y="385.1" width="5" height="49.8" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.88s" x="410" y="387.8" width="5" height="44.4" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.00s" x="420" y="384.9" width="5" height="50.1" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.08s" x="430" y="392.5" width="5" height="34.9" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.16s" x="440" y="398.1" width="5" height="23.8" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.24s" x="450" y="405.8" width="5" height="8.5" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.32s" x="460" y="397.5" width="5" height="25.0" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.40s" x="470" y="388.9" width="5" height="42.1" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.48s" x="480" y="388.0" width="5" height="44.1" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.56s" x="490" y="385.0" width="5" height="50.1" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.64s" x="500" y="388.5" width="5" height="43.0" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.72s" x="510" y="398.1" width="5" height="23.8" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.80s" x="520" y="402.1" width="5" height="15.9" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.88s" x="530" y="401.4" width="5" height="17.1" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.00s" x="540" y="396.0" width="5" height="28.1" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.08s" x="550" y="394.1" width="5" height="31.8" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.16s" x="560" y="383.5" width="5" height="53.0" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.24s" x="570" y="388.8" width="5" height="42.5" rx="2.5" fill="#9db4d0" fill-opacity="1"/>
+<rect class="wv" style="animation-delay:0.32s" x="580" y="390.9" width="5" height="38.3" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.40s" x="590" y="397.4" width="5" height="25.1" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.48s" x="600" y="405.3" width="5" height="9.4" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.56s" x="610" y="395.9" width="5" height="28.3" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.64s" x="620" y="392.6" width="5" height="34.8" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.72s" x="630" y="385.0" width="5" height="50.0" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.80s" x="640" y="388.2" width="5" height="43.6" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.88s" x="650" y="386.3" width="5" height="47.4" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.00s" x="660" y="393.4" width="5" height="33.2" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.08s" x="670" y="403.6" width="5" height="12.8" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.16s" x="680" y="402.3" width="5" height="15.3" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.24s" x="690" y="396.3" width="5" height="27.4" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.32s" x="700" y="385.0" width="5" height="49.9" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.40s" x="710" y="388.1" width="5" height="43.8" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.48s" x="720" y="387.3" width="5" height="45.4" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.56s" x="730" y="394.3" width="5" height="31.4" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.64s" x="740" y="399.3" width="5" height="21.5" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<rect class="wv" style="animation-delay:0.72s" x="750" y="405.1" width="5" height="9.8" rx="2.5" fill="#fafafa" fill-opacity="0.25"/>
+<circle cx="262" cy="410" r="20" fill="#18181a" stroke="#9db4d0" stroke-opacity=".7"/><rect x="257" y="399" width="10" height="16" rx="5" class="lns"/><path d="M252,410 a10,10 0 0 0 20,0 M262,420 v5" class="lns"/></svg>

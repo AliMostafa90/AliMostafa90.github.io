@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+<defs>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="1.5" cy="1.5" r="1" fill="#fafafa" opacity="0.07"/>
+  </pattern>
+</defs>
+<style>
+  .ln { fill: none; stroke: #fafafa; stroke-opacity: .22; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .lns { fill: none; stroke: #fafafa; stroke-opacity: .55; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .acc { fill: none; stroke: #9db4d0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bar { fill: #fafafa; fill-opacity: .16; }
+  .barS { fill: #fafafa; fill-opacity: .6; }
+  .node { fill: #18181a; stroke: #fafafa; stroke-opacity: .16; stroke-width: 1; }
+  .mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  .fc { animation: dash 1.2s linear infinite; } @keyframes dash { to { stroke-dashoffset: -12; } }
+</style>
+<rect width="800" height="500" fill="#0e0e0f"/>
+<rect width="800" height="500" fill="url(#dots)"/>
+<line x1="80" y1="90.0" x2="720" y2="90.0" stroke="#fafafa" stroke-opacity=".07"/>
+<line x1="80" y1="150.0" x2="720" y2="150.0" stroke="#fafafa" stroke-opacity=".07"/>
+<line x1="80" y1="210.0" x2="720" y2="210.0" stroke="#fafafa" stroke-opacity=".07"/>
+<line x1="80" y1="270.0" x2="720" y2="270.0" stroke="#fafafa" stroke-opacity=".07"/>
+<line x1="80" y1="330.0" x2="720" y2="330.0" stroke="#fafafa" stroke-opacity=".07"/>
+<path d="M80.0,285.0 C88.2,281.2 112.8,270.0 129.2,262.5 C145.6,255.0 162.1,241.2 178.5,240.0 C194.9,238.8 211.3,258.8 227.7,255.0 C244.1,251.2 260.5,227.5 276.9,217.5 C293.3,207.5 309.7,196.2 326.2,195.0 C342.6,193.8 359.0,212.5 375.4,210.0 C391.8,207.5 408.2,188.8 424.6,180.0 C441.0,171.2 457.4,158.8 473.8,157.5 C490.3,156.2 506.7,174.8 523.1,172.5 C539.5,170.2 564.1,148.8 572.3,144.0" fill="none" stroke="#fafafa" stroke-opacity=".7" stroke-width="2"/>
+<path class="fc" d="M572.3,144.0 C580.5,141.3 605.1,127.8 621.5,127.5 C637.9,127.2 654.4,136.2 670.8,142.5 C687.2,148.8 711.8,161.2 720.0,165.0" fill="none" stroke="#9db4d0" stroke-width="2.2" stroke-dasharray="6 6"/>
+<line x1="572.3" y1="80" x2="572.3" y2="420" stroke="#fafafa" stroke-opacity=".2" stroke-dasharray="2 4"/>
+<circle cx="621.5" cy="127.5" r="12" fill="#9db4d0" opacity=".18"/><circle cx="621.5" cy="127.5" r="5" fill="#9db4d0"/>
+<circle cx="572.3" cy="144.0" r="4.5" fill="#0e0e0f" stroke="#fafafa" stroke-width="2"/>
+<rect x="73.0" y="411.0" width="14" height="9.0" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="122.2" y="415.5" width="14" height="4.5" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="171.5" y="420.0" width="14" height="2.0" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="220.7" y="402.0" width="14" height="18.0" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="269.9" y="388.5" width="14" height="31.5" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="319.2" y="406.5" width="14" height="13.5" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="368.4" y="415.5" width="14" height="4.5" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="417.6" y="420.0" width="14" height="2.0" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="466.8" y="411.0" width="14" height="9.0" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="516.1" y="397.5" width="14" height="22.5" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="565.3" y="384.0" width="14" height="36.0" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="614.5" y="357.0" width="14" height="63.0" rx="3" fill="#9db4d0" fill-opacity="1"/>
+<rect x="663.8" y="370.5" width="14" height="49.5" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<rect x="713.0" y="393.0" width="14" height="27.0" rx="3" fill="#fafafa" fill-opacity="0.18"/>
+<line x1="80" y1="421" x2="720" y2="421" stroke="#fafafa" stroke-opacity=".12"/>
+<circle cx="660" cy="60" r="11" class="lns"/>
+<line x1="676.0" y1="60.0" x2="681.0" y2="60.0" class="lns"/>
+<line x1="671.3" y1="71.3" x2="674.8" y2="74.8" class="lns"/>
+<line x1="660.0" y1="76.0" x2="660.0" y2="81.0" class="lns"/>
+<line x1="648.7" y1="71.3" x2="645.2" y2="74.8" class="lns"/>
+<line x1="644.0" y1="60.0" x2="639.0" y2="60.0" class="lns"/>
+<line x1="648.7" y1="48.7" x2="645.2" y2="45.2" class="lns"/>
+<line x1="660.0" y1="44.0" x2="660.0" y2="39.0" class="lns"/>
+<line x1="671.3" y1="48.7" x2="674.8" y2="45.2" class="lns"/>
+<path d="M676,72 h30 a10,10 0 0 0 -2,-19.8 a14,14 0 0 0 -26,4 a8,8 0 0 0 -2,15.8 z" fill="#0e0e0f" class="lns"/></svg>

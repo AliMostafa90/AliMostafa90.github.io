@@ -11,7 +11,6 @@ import Projects from './components/Projects';
 import Timeline from './components/Timeline';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { Ambience } from './components/ui';
 
 const SECTION_IDS = navItems.map((item) => item.id);
 
@@ -23,12 +22,10 @@ export default function App() {
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[70]
-                   focus:rounded-btn focus:bg-brand focus:px-5 focus:py-3 focus:text-sm
-                   focus:font-semibold focus:text-white">
+                   focus:rounded-btn focus:bg-ink focus:px-5 focus:py-3 focus:text-sm
+                   focus:font-medium focus:text-paper">
         Skip to content
       </a>
-
-      <Ambience />
 
       <Nav
         activeSection={activeSection}

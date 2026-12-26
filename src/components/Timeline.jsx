@@ -1,88 +1,110 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { certifications, timeline } from '../data/content';
 import { Reveal, SectionHeading } from './ui';
 
+/** 0 → 1 as the list scrolls past the middle of the viewport. */
+function useRailProgress() {
+  const ref = useRef(null);
+  const [p, setP] = useState(0);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const mid = window.innerHeight * 0.55;
+      setP(Math.min(1, Math.max(0, (mid - r.top) / r.height)));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  return [ref, p];
+}
+
 export default function Timeline() {
+  const [railRef, progress] = useRailProgress();
+  const step = 1 / timeline.length;
+
   return (
-    <section
-      id="experience"
-      className="section-y scroll-mt-24 border-t border-white/[0.06] bg-surface/40">
+    <section id="experience" className="section-y scroll-mt-16 border-t hairline">
       <div className="shell">
         <SectionHeading
+          index="04"
           eyebrow="Experience"
           title="Where I've built and studied"
-          description="Engineering internships and academic work, in reverse order."
+          description="Engineering internships and academic work, most recent first."
         />
 
-        {/* Timeline rail */}
-        <ol className="mt-16 relative">
+        <ol ref={railRef} className="relative mt-12">
+          {/* rail */}
+          <span aria-hidden="true" className="absolute bottom-2 left-[4.5px] top-2 w-[2px] bg-ink/10" />
           <span
             aria-hidden="true"
-            className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-primary-600/60 via-secondary-500/30 to-transparent md:left-[calc(12rem+7px)]"
+            className="absolute left-[4.5px] top-2 w-[2px] origin-top bg-accent"
+            style={{ bottom: 8, transform: `scaleY(${progress})` }}
           />
 
-          {timeline.map((entry, i) => (
-            <li key={`${entry.org}-${i}`} className="relative pb-12 last:pb-0">
-              <Reveal delay={i * 80}>
-                <div className="grid gap-4 md:grid-cols-[12rem_1fr] md:gap-8">
-                  <div className="md:text-right md:pr-8">
-                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+          {timeline.map((entry, i) => {
+            const lit = progress > i * step + 0.02;
+            return (
+              <li key={`${entry.org}-${i}`} className="relative pb-12 pl-10 last:pb-0">
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 top-2 h-[11px] w-[11px] rounded-full border-2 transition-[background-color,border-color,transform] duration-300 ease-out ${
+                    lit ? 'scale-110 border-accent bg-accent' : 'border-ink/25 bg-paper'
+                  }`}
+                />
+                <Reveal>
+                  <div className="grid gap-3 md:grid-cols-12 md:gap-8">
+                    <p className="font-mono text-sm text-muted tabular-nums md:col-span-3 md:pt-1.5">
                       {entry.period}
-                    </span>
+                    </p>
+                    <div className="md:col-span-9">
+                      <h3 className="font-display text-[26px] font-medium leading-tight tracking-[-0.015em]">{entry.org}</h3>
+                      <p className="mt-1 text-[15px] text-ink">{entry.role}</p>
+                      <ul className="mt-4 space-y-2">
+                        {entry.points.map((p, j) => (
+                          <li key={j} className="flex gap-3 text-[15px] leading-6 text-body">
+                            <span className="mt-[11px] h-px w-3 shrink-0 bg-muted" aria-hidden="true" />
+                            <span>{p}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-
-                  <div className="relative pl-8 md:pl-8">
-                    <span
-                      aria-hidden="true"
-                      className={`absolute left-0 top-1.5 grid h-[15px] w-[15px] place-items-center rounded-full border-2 ${
-                        entry.kind === 'education'
-                          ? 'border-secondary-500 bg-base'
-                          : 'border-primary-500 bg-base'
-                      }`}>
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          entry.kind === 'education' ? 'bg-secondary-500' : 'bg-primary-500'
-                        }`}
-                      />
-                    </span>
-
-                    <h3 className="font-display text-xl font-semibold text-heading">{entry.org}</h3>
-                    <p className="mt-1 text-sm font-medium text-primary-300">{entry.role}</p>
-
-                    <ul className="mt-4 space-y-2">
-                      {entry.points.map((p, j) => (
-                        <li key={j} className="flex gap-3 text-sm leading-relaxed text-muted">
-                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-line" aria-hidden="true" />
-                          <span>{p}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Reveal>
-            </li>
-          ))}
+                </Reveal>
+              </li>
+            );
+          })}
         </ol>
 
-        {/* Certifications */}
         <Reveal>
-          <div className="mt-8 border-t border-white/[0.06] pt-12">
-            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
-              Certifications
-            </h3>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-20 grid gap-3 border-t hairline pt-10 md:grid-cols-12 md:gap-8">
+            <h3 className="text-[15px] text-ink md:col-span-3">Certifications</h3>
+            <ul className="grid gap-x-8 sm:grid-cols-2 md:col-span-9">
               {certifications.map((cert) => (
-                <div
+                <li
                   key={cert.title}
-                  className="rounded-card border border-white/[0.08] bg-white/[0.02] p-5
-                             transition duration-300 ease-premium hover:-translate-y-1 hover:border-white/20">
-                  <h4 className="text-sm font-semibold leading-snug text-heading">{cert.title}</h4>
-                  <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-                    {cert.issuer}
+                  className="group border-b hairline py-3 transition-colors duration-150">
+                  <p className="text-[15px] text-ink transition-colors duration-150 group-hover:text-accent-ink">
+                    {cert.title}
                   </p>
-                </div>
+                  <p className="mt-0.5 text-sm text-muted">{cert.issuer}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </Reveal>
       </div>

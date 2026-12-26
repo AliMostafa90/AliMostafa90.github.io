@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+<defs>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="1.5" cy="1.5" r="1" fill="#fafafa" opacity="0.07"/>
+  </pattern>
+</defs>
+<style>
+  .ln { fill: none; stroke: #fafafa; stroke-opacity: .22; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .lns { fill: none; stroke: #fafafa; stroke-opacity: .55; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .acc { fill: none; stroke: #9db4d0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bar { fill: #fafafa; fill-opacity: .16; }
+  .barS { fill: #fafafa; fill-opacity: .6; }
+  .node { fill: #18181a; stroke: #fafafa; stroke-opacity: .16; stroke-width: 1; }
+  .mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  
+</style>
+<rect width="800" height="500" fill="#0e0e0f"/>
+<rect width="800" height="500" fill="url(#dots)"/>
+<path d="M118,250 C155.0,250 155.0,250 192,250" class="acc"/>
+<circle cx="192" cy="250" r="3.5" fill="#9db4d0" stroke="#9db4d0" stroke-opacity="1"/>
+<path d="M268,250 C310.0,250 310.0,250 352,250" class="acc"/>
+<circle cx="352" cy="250" r="3.5" fill="#9db4d0" stroke="#9db4d0" stroke-opacity="1"/>
+<path d="M408,250 C450.0,250 450.0,150 492,150" class="ln"/>
+<circle cx="492" cy="150" r="3.5" fill="#0e0e0f" stroke="#fafafa" stroke-opacity="0.35"/>
+<path d="M408,250 C450.0,250 450.0,250 492,250" class="acc"/>
+<circle cx="492" cy="250" r="3.5" fill="#9db4d0" stroke="#9db4d0" stroke-opacity="1"/>
+<path d="M408,250 C450.0,250 450.0,350 492,350" class="ln"/>
+<circle cx="492" cy="350" r="3.5" fill="#0e0e0f" stroke="#fafafa" stroke-opacity="0.35"/>
+<path d="M568,150 C610.0,150 610.0,250 652,250" class="ln"/>
+<circle cx="652" cy="250" r="3.5" fill="#0e0e0f" stroke="#fafafa" stroke-opacity="0.35"/>
+<path d="M568,250 C610.0,250 610.0,250 652,250" class="acc"/>
+<circle cx="652" cy="250" r="3.5" fill="#9db4d0" stroke="#9db4d0" stroke-opacity="1"/>
+<path d="M568,350 C610.0,350 610.0,250 652,250" class="ln"/>
+<circle cx="652" cy="250" r="3.5" fill="#0e0e0f" stroke="#fafafa" stroke-opacity="0.35"/>
+<rect x="42.0" y="222.0" width="76" height="56" rx="12" fill="#18181a" stroke="#9db4d0" stroke-opacity=".75"/>
+<path d="M84,234 l-12,18 h10 l-4,14 l12,-18 h-10 z" class="lns"/>
+<rect x="192.0" y="222.0" width="76" height="56" rx="12" fill="#18181a" stroke="#9db4d0" stroke-opacity=".75"/>
+<rect x="219" y="239" width="9" height="9" rx="2" class="lns"/><rect x="232" y="239" width="9" height="9" rx="2" class="lns"/><rect x="219" y="252" width="9" height="9" rx="2" class="lns"/><rect x="232" y="252" width="9" height="9" rx="2" fill="#9db4d0"/>
+<rect x="358" y="228" width="44" height="44" rx="8" fill="#18181a" stroke="#9db4d0" stroke-opacity=".75" transform="rotate(45 380 250)"/>
+<path d="M372,250 h16 M382,244 l6,6 l-6,6" class="lns"/>
+<rect x="492.0" y="122.0" width="76" height="56" rx="12" fill="#18181a" stroke="#fafafa" stroke-opacity=".16"/>
+<path d="M516,141 h28 v18 h-28 z M516,141 l14,10 l14,-10" class="lns"/>
+<rect x="492.0" y="222.0" width="76" height="56" rx="12" fill="#18181a" stroke="#9db4d0" stroke-opacity=".75"/>
+<path d="M515,240 h30 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-18 l-8,7 v-7 h-4 a4,4 0 0 1 -4,-4 v-12 a4,4 0 0 1 4,-4 z" class="lns"/>
+<rect x="492.0" y="322.0" width="76" height="56" rx="12" fill="#18181a" stroke="#fafafa" stroke-opacity=".16"/>
+<ellipse cx="530" cy="340" rx="13" ry="5" class="lns"/><path d="M517,340 v20 a13,5 0 0 0 26,0 v-20" class="lns"/>
+<rect x="652.0" y="222.0" width="76" height="56" rx="12" fill="#18181a" stroke="#9db4d0" stroke-opacity=".75"/>
+<circle cx="690" cy="250" r="12" fill="#9db4d0" opacity=".18"/><path d="M684,250 l4,5 l9,-10" class="acc"/>
+<circle r="5" fill="#9db4d0"><animateMotion dur="4s" repeatCount="indefinite" path="M118,250 L192,250 L268,250 L352,250 L408,250 L492,250 L568,250 L652,250"/></circle></svg>
